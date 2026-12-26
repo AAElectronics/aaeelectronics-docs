@@ -258,7 +258,7 @@ It uses the following pins:
 
 ### WLED
 
-Wled for YULC is a manually compiled build, based on the **v0.15.3 "Kosen"**. It features 4 usermods: [Audio Reactive](https://kno.wled.ge/advanced/audio-reactive/), [Internal Temperature v2](https://github.com/Aircoookie/WLED/tree/main/usermods/Internal_Temperature_v2), [MultiRelay](https://mm.kno.wled.ge/usermods/MultiRelay/) and one I created for myself to use the connected strip as a timer bar.
+Wled for YULC is a manually compiled build, based on the **v16.1.0**. It features 4 usermods: [Audio Reactive](https://kno.wled.ge/advanced/audio-reactive/), [Internal Temperature v2](https://github.com/Aircoookie/WLED/tree/main/usermods/Internal_Temperature_v2), [MultiRelay](https://mm.kno.wled.ge/usermods/MultiRelay/) and one I created for myself to use the connected strip as a timer bar.
 
 ![](/assets/yulc/recap_usermod.jpg){width=3in fig-align="center"}
 
@@ -276,7 +276,8 @@ Knowing this, I slightly modified the usermod with small but significant changes
 
 - Temperature measurement it's enabled by default.
 - Hardcoded chip 70°C limit for overtemperature protection
-- When the S3 will reach 70°C, the strip brightness will automatically drop to 0%, turning off the light.
+- When the S3 will reach 70°C, WLED is switched off exactly as if you pressed the power button: the light and the channel mosfets turn off and WLED shows the "off" state. If it's turned back on while the chip is still too hot, it switches off again within 5 seconds.
+- The **Activation Threshold** in the usermod settings can only lower the limit (e.g. 60°C): any value above 70°C is ignored.
 
 You don't need to configure anything on this usermod, it will start to work out of the box.
 This allows to safely use YULC even if the fan stops working for some reasons.
@@ -431,6 +432,7 @@ Optionally, if you use Home Assistant, the ESPHome dashboard will be able to ado
 
 **Software**
 
+- [WLED 16.1.0 bin](https://aaelectronics-docs.com/Software/YULC/WLED_v16.1.0/WLED_16.1.0_YULC.bin) (OTA update: in WLED go to **Config -> Security & Updates -> Update WLED** and upload this file; your settings are kept)
 - [WLED 16.0.1 zip source code](https://github.com/ale1800/YULC/blob/main/Software/Wled/WLED-16.0.1.zip)
 - [WLED 16.0.1 bin](https://cdn.shopify.com/s/files/1/0852/2819/2092/files/firmware_v16_0_1.bin?v=1785863504)
 - [WLED 0.15.3 bin](https://cdn.shopify.com/s/files/1/0852/2819/2092/files/firmware.bin?v=1769332478)

@@ -829,6 +829,8 @@ Warning
 <li>The <strong>Activation Threshold</strong> in the usermod settings can only lower the limit (e.g.&nbsp;60°C): any value above 70°C is ignored.</li>
 </ul>
 <p>You don’t need to configure anything on this usermod, it will start to work out of the box. This allows to safely use YULC even if the fan stops working for some reasons.</p>
+<p><strong>Firmware updates</strong></p>
+<p>Starting from this build, WLED checks this site for new YULC firmware (it never checks the stock WLED releases, which don’t include the YULC changes). When a newer version is available, a banner appears at the top of the WLED interface. In <strong>Config -&gt; Security &amp; Updates -&gt; Update WLED</strong> you can see the latest YULC version, and the <strong>Auto update</strong> button downloads and installs it; your settings are kept.</p>
 <p>You can monitor the internal temperature inside the <strong>“Info”</strong> page:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">

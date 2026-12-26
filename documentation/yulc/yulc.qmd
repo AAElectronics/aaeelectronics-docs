@@ -282,6 +282,10 @@ Knowing this, I slightly modified the usermod with small but significant changes
 You don't need to configure anything on this usermod, it will start to work out of the box.
 This allows to safely use YULC even if the fan stops working for some reasons.
 
+**Firmware updates**
+
+Starting from this build, WLED checks this site for new YULC firmware (it never checks the stock WLED releases, which don't include the YULC changes). When a newer version is available, a banner appears at the top of the WLED interface. In **Config -> Security & Updates -> Update WLED** you can see the latest YULC version, and the **Auto update** button downloads and installs it; your settings are kept.
+
 You can monitor the internal temperature inside the **"Info"** page:
 
 ![](/assets/yulc/internal_temperature.png){width=4in fig-align="center"}

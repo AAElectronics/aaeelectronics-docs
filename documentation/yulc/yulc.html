@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -78,14 +78,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-391765077b56cf3511d3ef52b6e4ce30.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-3838864651c2c9c9df7dc4766a44feb5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-391765077b56cf3511d3ef52b6e4ce30.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-4413bf5d0499e8b3322954853859711d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-8008bdd17be4273e3894980ae290712a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-4413bf5d0499e8b3322954853859711d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -811,7 +811,7 @@ Warning
 <p><strong>When powering YULC for the first time, you won’t see any voltage at the output terminals, because you’ll first need to turn on the mosfet of the channel you’ve chosen.</strong></p>
 <section id="wled" class="level3">
 <h3 class="anchored" data-anchor-id="wled">WLED</h3>
-<p>Wled for YULC is a manually compiled build, based on the <strong>v0.15.3 “Kosen”</strong>. It features 4 usermods: <a href="https://kno.wled.ge/advanced/audio-reactive/">Audio Reactive</a>, <a href="https://github.com/Aircoookie/WLED/tree/main/usermods/Internal_Temperature_v2">Internal Temperature v2</a>, <a href="https://mm.kno.wled.ge/usermods/MultiRelay/">MultiRelay</a> and one I created for myself to use the connected strip as a timer bar.</p>
+<p>Wled for YULC is a manually compiled build, based on the <strong>v16.1.0</strong>. It features 4 usermods: <a href="https://kno.wled.ge/advanced/audio-reactive/">Audio Reactive</a>, <a href="https://github.com/Aircoookie/WLED/tree/main/usermods/Internal_Temperature_v2">Internal Temperature v2</a>, <a href="https://mm.kno.wled.ge/usermods/MultiRelay/">MultiRelay</a> and one I created for myself to use the connected strip as a timer bar.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../assets/yulc/recap_usermod.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:3in"></p>
@@ -825,7 +825,8 @@ Warning
 <ul>
 <li>Temperature measurement it’s enabled by default.</li>
 <li>Hardcoded chip 70°C limit for overtemperature protection</li>
-<li>When the S3 will reach 70°C, the strip brightness will automatically drop to 0%, turning off the light.</li>
+<li>When the S3 will reach 70°C, WLED is switched off exactly as if you pressed the power button: the light and the channel mosfets turn off and WLED shows the “off” state. If it’s turned back on while the chip is still too hot, it switches off again within 5 seconds.</li>
+<li>The <strong>Activation Threshold</strong> in the usermod settings can only lower the limit (e.g.&nbsp;60°C): any value above 70°C is ignored.</li>
 </ul>
 <p>You don’t need to configure anything on this usermod, it will start to work out of the box. This allows to safely use YULC even if the fan stops working for some reasons.</p>
 <p>You can monitor the internal temperature inside the <strong>“Info”</strong> page:</p>
@@ -987,6 +988,7 @@ Note
 </ul>
 <p><strong>Software</strong></p>
 <ul>
+<li><a href="https://aaelectronics-docs.com/Software/YULC/WLED_v16.1.0/WLED_16.1.0_YULC.bin">WLED 16.1.0 bin</a> (OTA update: in WLED go to <strong>Config -&gt; Security &amp; Updates -&gt; Update WLED</strong> and upload this file; your settings are kept)</li>
 <li><a href="https://github.com/ale1800/YULC/blob/main/Software/Wled/WLED-16.0.1.zip">WLED 16.0.1 zip source code</a></li>
 <li><a href="https://cdn.shopify.com/s/files/1/0852/2819/2092/files/firmware_v16_0_1.bin?v=1785863504">WLED 16.0.1 bin</a></li>
 <li><a href="https://cdn.shopify.com/s/files/1/0852/2819/2092/files/firmware.bin?v=1769332478">WLED 0.15.3 bin</a></li>
